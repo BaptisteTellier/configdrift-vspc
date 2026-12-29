@@ -1,0 +1,17 @@
+{
+    "version": "9.4.0.0",
+    "title": "Config Drift",
+    "internals": [
+        {
+            "roles": ["PortalAdministrator"],
+            "location": {
+                "pathFromRoot": ["plugins"],
+                "pagePath": "pluginConfigDrift"
+            },
+            "innerRouting": true,
+            "groupId": "Catalog",
+            "groupTitle": "PLUGIN_LIBRARY",
+            "groupKey": "pluginConfigDrift"
+        }
+    ]
+}

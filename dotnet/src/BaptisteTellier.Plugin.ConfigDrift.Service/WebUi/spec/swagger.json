@@ -1,0 +1,1237 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0-rev0",
+    "title": "Config Drift plugin API 1.0",
+    "description": "The API that the pages of the plugin call, proxied by VSPC at /plugins/{pluginId}/."
+  },
+  "basePath": "/",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/drift/dashboard": {
+      "post": {
+        "tags": [
+          "Drift"
+        ],
+        "operationId": "getDashboard",
+        "summary": "The changes of each server and day, as counts.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DashboardRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Dashboard"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drift/changes/page": {
+      "post": {
+        "tags": [
+          "Drift"
+        ],
+        "operationId": "getChanges",
+        "summary": "One page of the changes, the newest first.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ChangePageRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ChangePage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drift/changes/review": {
+      "post": {
+        "tags": [
+          "Drift"
+        ],
+        "operationId": "reviewChanges",
+        "summary": "Marks changes as reviewed, or takes the mark away.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ReviewRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drift/changes/export": {
+      "post": {
+        "tags": [
+          "Drift"
+        ],
+        "operationId": "exportChanges",
+        "summary": "The changes as a file.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ExportRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ExportFile"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drift/compare": {
+      "post": {
+        "tags": [
+          "Drift"
+        ],
+        "operationId": "compareDays",
+        "summary": "The differences of the configuration of one server between two days.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CompareRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Comparison"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers": {
+      "get": {
+        "tags": [
+          "Servers"
+        ],
+        "operationId": "getServers",
+        "summary": "The managed backup servers with their last scan.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DriftServerList"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/selection": {
+      "put": {
+        "tags": [
+          "Servers"
+        ],
+        "operationId": "selectServers",
+        "summary": "Chooses whether servers are scanned.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ServerSelectionRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/scan": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "operationId": "scanServers",
+        "summary": "Starts scans and returns at once.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ScanRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getSettings",
+        "summary": "The settings of the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "saveSettings",
+        "summary": "Saves the settings of the plugin.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/menu": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getPortalMenu",
+        "summary": "Which pages the main menu of the portal shows.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "savePortalMenu",
+        "summary": "Chooses which pages the main menu of the portal shows.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/about": {
+      "get": {
+        "tags": [
+          "About"
+        ],
+        "operationId": "getAbout",
+        "summary": "The version of the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginAbout"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ChangeCategory": {
+      "type": "string",
+      "enum": [
+        "Job",
+        "Server",
+        "Restore"
+      ]
+    },
+    "ChangeAction": {
+      "type": "string",
+      "enum": [
+        "Added",
+        "Removed",
+        "Changed",
+        "Restored"
+      ]
+    },
+    "FieldOperation": {
+      "type": "string",
+      "enum": [
+        "Changed",
+        "Added",
+        "Removed"
+      ]
+    },
+    "ScanState": {
+      "type": "string",
+      "enum": [
+        "Queued",
+        "Running",
+        "Completed",
+        "Failed"
+      ]
+    },
+    "ExportFormat": {
+      "type": "string",
+      "enum": [
+        "Csv",
+        "Html"
+      ]
+    },
+    "PluginAbout": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "OperationResult": {
+      "type": "object",
+      "properties": {
+        "succeeded": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "succeeded",
+        "message"
+      ]
+    },
+    "PagingInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "total",
+        "offset",
+        "limit"
+      ]
+    },
+    "DashboardRequest": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "lastDay": {
+          "type": "string"
+        },
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChangeCategory"
+          }
+        },
+        "onlyRisky": {
+          "type": "boolean"
+        },
+        "onlyUnreviewed": {
+          "type": "boolean"
+        },
+        "onlyWithChanges": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "days"
+      ]
+    },
+    "DashboardCell": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string"
+        },
+        "jobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "servers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "restores": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "risky": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "unreviewed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "scans": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "failedScans": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "riskyUnreviewed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "jobsUnreviewed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "serversUnreviewed": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "day",
+        "jobs",
+        "servers",
+        "restores",
+        "risky",
+        "unreviewed",
+        "scans",
+        "failedScans",
+        "riskyUnreviewed",
+        "jobsUnreviewed",
+        "serversUnreviewed"
+      ]
+    },
+    "DashboardRow": {
+      "type": "object",
+      "properties": {
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DashboardCell"
+          }
+        }
+      },
+      "required": [
+        "serverUid",
+        "serverName",
+        "companyName",
+        "cells"
+      ]
+    },
+    "DashboardTotals": {
+      "type": "object",
+      "properties": {
+        "jobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "servers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "restores": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "risky": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "unreviewed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "riskyUnreviewed": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "jobs",
+        "servers",
+        "restores",
+        "risky",
+        "unreviewed",
+        "riskyUnreviewed"
+      ]
+    },
+    "Dashboard": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "today": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DashboardRow"
+          }
+        },
+        "totals": {
+          "$ref": "#/definitions/DashboardTotals"
+        },
+        "paging": {
+          "$ref": "#/definitions/PagingInfo"
+        },
+        "timeZone": {
+          "type": "string"
+        },
+        "perDay": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DashboardDay"
+          }
+        },
+        "attention": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DashboardAttention"
+          }
+        },
+        "attentionDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "attentionServers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DashboardGap"
+          }
+        },
+        "gapServers": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "days",
+        "today",
+        "rows",
+        "totals",
+        "paging",
+        "timeZone",
+        "perDay",
+        "attention",
+        "attentionDays",
+        "attentionServers",
+        "gaps",
+        "gapServers"
+      ]
+    },
+    "ChangeFilter": {
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "string"
+        },
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChangeCategory"
+          }
+        },
+        "onlyRisky": {
+          "type": "boolean"
+        },
+        "onlyUnreviewed": {
+          "type": "boolean"
+        },
+        "fromDay": {
+          "type": "string"
+        },
+        "toDay": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "ChangePageRequest": {
+      "type": "object",
+      "properties": {
+        "filter": {
+          "$ref": "#/definitions/ChangeFilter"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "filter"
+      ]
+    },
+    "FieldChange": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "operation": {
+          "$ref": "#/definitions/FieldOperation"
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "operation"
+      ]
+    },
+    "Change": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notBefore": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "category": {
+          "$ref": "#/definitions/ChangeCategory"
+        },
+        "action": {
+          "$ref": "#/definitions/ChangeAction"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "objectName": {
+          "type": "string"
+        },
+        "risky": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FieldChange"
+          }
+        },
+        "fieldCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "initiatedBy": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewedBy": {
+          "type": "string"
+        },
+        "reviewComment": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "serverUid",
+        "serverName",
+        "companyName",
+        "occurredAt",
+        "category",
+        "action",
+        "kind",
+        "objectName",
+        "risky",
+        "reasons",
+        "fields",
+        "fieldCount"
+      ]
+    },
+    "ChangePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Change"
+          }
+        },
+        "paging": {
+          "$ref": "#/definitions/PagingInfo"
+        }
+      },
+      "required": [
+        "items",
+        "paging"
+      ]
+    },
+    "ReviewRequest": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "reviewed": {
+          "type": "boolean"
+        },
+        "comment": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ids",
+        "reviewed"
+      ]
+    },
+    "ExportRequest": {
+      "type": "object",
+      "properties": {
+        "filter": {
+          "$ref": "#/definitions/ChangeFilter"
+        },
+        "format": {
+          "$ref": "#/definitions/ExportFormat"
+        }
+      },
+      "required": [
+        "filter",
+        "format"
+      ]
+    },
+    "ExportFile": {
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string"
+        },
+        "contentType": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileName",
+        "contentType",
+        "content"
+      ]
+    },
+    "DriftServer": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "scanned": {
+          "type": "boolean"
+        },
+        "lastScanAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastState": {
+          "$ref": "#/definitions/ScanState"
+        },
+        "lastError": {
+          "type": "string"
+        },
+        "lastNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "firstScanAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nextScanAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "companyUid",
+        "companyName",
+        "version",
+        "scanned"
+      ]
+    },
+    "DriftServerList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DriftServer"
+          }
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "ServerSelectionRequest": {
+      "type": "object",
+      "properties": {
+        "serverUids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "scanned": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "serverUids",
+        "scanned"
+      ]
+    },
+    "ScanRequest": {
+      "type": "object",
+      "properties": {
+        "serverUids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "allServers": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "CompareRequest": {
+      "type": "object",
+      "properties": {
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "fromDay": {
+          "type": "string"
+        },
+        "toDay": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serverUid",
+        "fromDay",
+        "toDay"
+      ]
+    },
+    "CompareItem": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/ChangeCategory"
+        },
+        "action": {
+          "$ref": "#/definitions/ChangeAction"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "objectName": {
+          "type": "string"
+        },
+        "risky": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FieldChange"
+          }
+        },
+        "fieldCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "category",
+        "action",
+        "kind",
+        "objectName",
+        "risky",
+        "reasons",
+        "fields",
+        "fieldCount"
+      ]
+    },
+    "Comparison": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CompareItem"
+          }
+        },
+        "unchanged": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "unchanged",
+        "notes"
+      ]
+    },
+    "PluginSettings": {
+      "type": "object",
+      "properties": {
+        "scheduleEnabled": {
+          "type": "boolean"
+        },
+        "intervalHours": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "keepDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "raiseAlarms": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scheduleEnabled",
+        "intervalHours",
+        "keepDays",
+        "raiseAlarms"
+      ]
+    },
+    "PortalMenu": {
+      "type": "object",
+      "properties": {
+        "dashboard": {
+          "type": "boolean"
+        },
+        "changes": {
+          "type": "boolean"
+        },
+        "compare": {
+          "type": "boolean"
+        },
+        "servers": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dashboard",
+        "changes",
+        "compare",
+        "servers"
+      ]
+    },
+    "DashboardDay": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string"
+        },
+        "jobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "servers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "restores": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "risky": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "riskyUnreviewed": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "day",
+        "jobs",
+        "servers",
+        "restores",
+        "risky",
+        "riskyUnreviewed"
+      ]
+    },
+    "DashboardAttention": {
+      "type": "object",
+      "properties": {
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "serverUid",
+        "serverName",
+        "companyName",
+        "day",
+        "count"
+      ]
+    },
+    "DashboardGap": {
+      "type": "object",
+      "properties": {
+        "serverUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "failed": {
+          "type": "boolean"
+        },
+        "days": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "lastDay": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serverUid",
+        "serverName",
+        "failed",
+        "days",
+        "lastDay"
+      ]
+    }
+  }
+}

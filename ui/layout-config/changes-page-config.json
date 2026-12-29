@@ -1,0 +1,20 @@
+{
+    "version": "9.4.0.0",
+    "title": "Changes",
+    "internals": [
+        {
+            "roles": [
+                "PortalAdministrator"
+            ],
+            "location": {
+                "pathFromRoot": [
+                    "",
+                    "home"
+                ],
+                "pagePath": "configDriftChanges"
+            },
+            "groupId": "ConfigDrift",
+            "groupTitle": "Config Drift"
+        }
+    ]
+}
