@@ -49,6 +49,8 @@ Every 4 hours by default, the plugin reads the configuration of each backup serv
 
 Each risky change can raise a VSPC alarm, which ends when somebody marks the change as reviewed.
 
+The full list of what is watched, what is risky and what is not: **[docs/WHAT-IS-WATCHED.md](docs/WHAT-IS-WATCHED.md)**.
+
 ## Limits
 
 - The REST API of the backup server does not tell who changed a setting. The plugin says between which two scans it happened. For restores it gives the time and, from version 13 on, the user.
